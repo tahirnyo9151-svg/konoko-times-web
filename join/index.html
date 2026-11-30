@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>この子タイムズ｜家族の招待</title>
-<meta property="og:title" content="この子タイムズ｜家族の招待">
-<meta property="og:description" content="押して「この子タイムズで参加する」を選ぶと、この子の時間を一緒に見られます。">
+<title>こたま｜家族の招待</title>
+<meta property="og:title" content="こたま｜家族の招待">
+<meta property="og:description" content="押して「アプリで参加する」を選ぶと、この子の時間を一緒に見られます。">
 <style>
   :root { --cream:#FBF3E8; --ink:#392D26; --sub:#78685D; --pink:#F2678E; --line:#E8D9C6; }
   * { box-sizing:border-box; }
@@ -33,9 +33,9 @@
 <main>
   <div class="tag">家族の招待</div>
   <h1>この子の時間を、<br>一緒に見よう🐾</h1>
-  <p id="lead">下のボタンを押すと、この子タイムズで参加できます。</p>
+  <p id="lead">下のボタンを押すと、こたまのアプリで参加できます。</p>
 
-  <button class="btn primary" id="open">この子タイムズで参加する</button>
+  <button class="btn primary" id="open">アプリで参加する</button>
   <button class="btn secondary" id="install">まだ入れていない人はこちら</button>
   <div class="done" id="done"></div>
 
@@ -68,7 +68,7 @@
   }
 
   var appLink = invite ? "konokotimes://join?u=" + encodeURIComponent(invite) : null;
-  var storeURL = "https://apps.apple.com/jp/search?term=" + encodeURIComponent("この子タイムズ");
+  var storeURL = "https://apps.apple.com/jp/search?term=" + encodeURIComponent("こたま ペット");
 
   // 公開後は App Store のページを直接ひらく（Apple の検索で探す）
   window.__kt = function (r) {
