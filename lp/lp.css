@@ -29,13 +29,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #2c3e50;outline-offset:3p
 .num{top:calc(var(--w)*.262);font-family:Head;white-space:nowrap;line-height:1;filter:drop-shadow(0 1px 2px rgba(72,91,110,.5)) drop-shadow(0 8px 14px rgba(72,91,110,.5))}
 .num b,.num span{font-weight:400;color:transparent;background:var(--grain),linear-gradient(#fff 30%,rgba(255,255,255,.95) 60%,rgba(255,255,255,.72) 95%);-webkit-background-clip:text;background-clip:text}
 .num b{font-family:Num;font-size:calc(var(--w)*.58);letter-spacing:-.02em;font-feature-settings:"lnum";line-height:.72}.num span{font-size:calc(var(--w)*.21);margin-left:.06em}
-.hint{bottom:calc(var(--b) + 8px);font-size:13px}
+.hint{bottom:var(--b);font-size:13px;line-height:26px}
 
 /* 3層目：アルバムと同じカード。頭だけが、カードから出て数字に重なる */
 .shots{position:relative;z-index:2;pointer-events:none}
 .shot{position:relative;height:100svh}
 .card,.pop{position:absolute;left:50%;width:var(--c);margin-left:calc(var(--c)/-2)}
-.card{top:var(--t);max-height:calc(100svh - var(--t) - var(--b) - 8px);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;box-shadow:var(--soft);background:var(--grain),linear-gradient(#f8fbfd,#e9f0f6)}
+.card{top:var(--t);max-height:calc(100svh - var(--t) - var(--b) - 26px);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;box-shadow:var(--soft);background:var(--grain),linear-gradient(#f8fbfd,#e9f0f6)}
 .photo{position:relative;flex:0 1 calc(var(--c)*1.25);min-height:0;overflow:hidden}
 .photo img{position:absolute;left:0;width:100%;height:auto;top:calc(var(--c)*var(--cut)*-1)}
 .pop{top:calc(var(--t) - var(--c)*var(--cut));height:calc(var(--c)*var(--cut) + 1px);overflow:hidden}.pop img{width:100%;height:auto}
