@@ -1,6 +1,6 @@
 ---
 name: verify
-description: こたまの公開ページ（トップ・家族の招待・プライバシーポリシー）の変更を確かめる手順。HTML を変えたあと、PR を出す前に使う。
+description: こたまの公開ページ（トップ・家族の招待・プライバシーポリシー・SNS からの入口）の変更を確かめる手順。HTML を変えたあと、PR を出す前に使う。
 ---
 
 # こたまの公開ページの確認手順
@@ -34,7 +34,7 @@ const ok = (name, v) => { console.log(v ? 'OK' : 'NG', name); if (!v) ng++; };
       page.on('pageerror', e => errors.push(e.message));
       // 外には本当には出さず、行き先だけ記録する
       await ctx.route(u => u.origin !== base, r => { outside.push(r.request().url()); return r.abort(); });
-      for (const [name, path] of [['top', '/'], ['privacy', '/privacy/'], ['join', '/join/#' + good], ['join-bad', '/join/']]) {
+      for (const [name, path] of [['top', '/'], ['privacy', '/privacy/'], ['join', '/join/#' + good], ['join-bad', '/join/'], ['x', '/x/'], ['ig', '/ig/']]) {
         await page.goto('about:blank');
         const res = await page.goto(base + path);
         if (scale === 2) await page.addStyleTag({ content: 'html{zoom:2}' });
@@ -70,6 +70,18 @@ const ok = (name, v) => { console.log(v ? 'OK' : 'NG', name); if (!v) ng++; };
   await page.click('#install');
   await page.locator('#done', { hasText: 'コピーしました' }).waitFor({ timeout: 3000 }).then(() => ok('コピーの知らせ', true), () => ok('コピーの知らせ', false));
   ok('コピーの中身', (await page.evaluate(() => navigator.clipboard.readText())).endsWith('#' + good));
+  // X とインスタの入口：同じ部分がそろっているか、写真と年齢が合って動くか
+  const same = async p => (await (await fetch(base + p)).text()).match(/<!-- 同じ部分ここから[\s\S]*同じ部分ここまで -->/)?.[0];
+  const sx = await same('/x/');
+  ok('/x/ と /ig/ の同じ部分', !!sx && sx === await same('/ig/'));
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto(base + '/ig/');
+  await page.click('.next'); await page.waitForTimeout(800);
+  ok('/ig/ タップで前の日', await page.textContent('.shot.on .date') === '2026年5月5日' && (await page.textContent('.who')).startsWith('虎徹、2歳5か月。人間なら約26歳'));
+  await page.click('.back'); await page.waitForTimeout(800);
+  ok('/ig/ 左のタップで戻る', await page.textContent('.shot.on .date') === '2026年5月9日');
+  await page.goto(base + '/x/'); await page.evaluate(() => scrollTo(0, innerHeight * 4)); await page.waitForTimeout(800);
+  ok('/x/ 下へ送ると過去へ', (await page.textContent('.who')).startsWith('コタ、2歳3か月。人間なら約25歳'));
   await browser.close();
   console.log(ng ? `NG ${ng} 件` : '全部 OK');
   process.exit(ng ? 1 : 0);
@@ -92,6 +104,7 @@ node /tmp/kotama-web/check.cjs
 ## 4. 二重と消える入力
 - 「アプリで参加する」「まだ入れていない人はこちら」を続けて押しても、おかしくならない
 - App Store から戻っても、同じ招待が残っている
+- `/ig/` を続けて速くタップしても、日付が止まらず、順番も飛ばない
 - 入力欄は無い。足すなら、送信の失敗で消えないことも見る
 
 ## 5. 比べ画像
@@ -103,6 +116,8 @@ node /tmp/kotama-web/check.cjs
 2. AI の同意：外への通信が増えていないか。`grep -rnE 'https?://|<script|<img|<link|fetch\(' --include='*.html' .`
 3. プライバシー：`/privacy/` が開くか。文がアプリの実物と合うか（照らすのはアプリの倉庫で）。変えたなら日付も直したか
 4. 課金：料金や無料期間を書いたなら、App Store と同じか
+
+`/x/` と `/ig/` の写真を差し替えたら、撮影場所の情報が残っていないかを見る。
 
 住所 `/join/` と `/privacy/`、`noindex`、`no-referrer` が残っているかも見る。招待の形を変えたら、アプリ側と一緒に確かめる。
 
