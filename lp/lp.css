@@ -1,0 +1,70 @@
+/* 色と質感は、こたまのアプリと同じ（SkyStyle.swift）。墨 #1F2429、補足 #5E6873、ボタン #2C3E50、影 #485B6E。寸法は --w（画面の幅）が基準 */
+:root{--u:1vw;--w:min(calc(var(--u)*100),60svh);--c:calc(var(--w)*.86);--t:calc(var(--w)*.685);--cut:.47;--b:calc(max(14px,env(safe-area-inset-bottom)) + 68px);--ink:#1f2429;--sub:#4b5560;color-scheme:light;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .55 0 0 0 0 .62 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  --soft:0 2px 6px rgba(72,91,110,.12),0 18px 40px -14px rgba(72,91,110,.42)}
+/* 文字を拡大しても、はみ出さないように、幅は中身の幅で数える */
+main{container-type:inline-size}@supports(width:1cqw){:root{--u:1cqw}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#b2d7ef}
+body{color:var(--ink);font:500 16px/1.75 Text,"Hiragino Sans",sans-serif;font-feature-settings:"palt";overflow-x:clip}
+img{display:block}a{color:inherit}[hidden]{display:none!important}
+a:focus-visible,button:focus-visible{outline:3px solid #2c3e50;outline-offset:3px;border-radius:14px}
+
+/* 1層目：アプリの空。過去へさかのぼると、空も逆に流れる */
+.sky{position:fixed;z-index:-1;left:0;right:0;top:0;height:100lvh}
+.sky i{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity .9s ease}
+.sky .day{opacity:1;background-image:url(img/sky-day-phone.webp)}.sky .morning{background-image:url(img/sky-morning-phone.webp)}
+.sky .evening{background-image:url(img/sky-evening-phone.webp)}.sky .night{background-image:url(img/sky-night-phone.webp)}
+@media (min-aspect-ratio:3/4){.sky .day{background-image:url(img/sky-day-land.webp)}.sky .morning{background-image:url(img/sky-morning-land.webp)}
+.sky .evening{background-image:url(img/sky-evening-land.webp)}.sky .night{background-image:url(img/sky-night-land.webp)}}
+[data-sky=morning] .morning,[data-sky=evening] .evening,[data-sky=night] .night{opacity:1}
+
+.stage{position:relative;display:grid}.stage>*{grid-area:1/1}
+/* 2層目：曇りガラスの数字。その場に残る */
+.mid{position:sticky;top:0;height:100svh;align-self:start;overflow:hidden;color:var(--ink);transition:color .6s}
+[data-sky=evening] .mid,[data-sky=night] .mid{color:#fff}
+.mid>div{position:absolute;left:50%;top:0;width:var(--w);height:100%;transform:translateX(-50%);text-align:center}
+.mid p{position:absolute;left:0;right:0}
+.mid .brand,.mid .who{position:static;line-height:1.5}.brand{padding-top:calc(var(--w)*.055);font-size:min(13px,calc(var(--u)*4));opacity:.86}.who{margin-top:3px;font-size:min(max(15px,calc(var(--w)*.044)),calc(var(--u)*4.7));font-weight:700}
+.num{top:calc(var(--w)*.262);font-family:Head;white-space:nowrap;line-height:1;filter:drop-shadow(0 1px 2px rgba(72,91,110,.5)) drop-shadow(0 8px 14px rgba(72,91,110,.5))}
+.num b,.num span{font-weight:400;color:transparent;background:var(--grain),linear-gradient(#fff 30%,rgba(255,255,255,.95) 60%,rgba(255,255,255,.72) 95%);-webkit-background-clip:text;background-clip:text}
+.num b{font-family:Num;font-size:calc(var(--w)*.58);letter-spacing:-.02em;font-feature-settings:"lnum";line-height:.72}.num span{font-size:calc(var(--w)*.21);margin-left:.06em}
+.hint{bottom:calc(var(--b) + 8px);font-size:13px}
+
+/* 3層目：アルバムと同じカード。頭だけが、カードから出て数字に重なる */
+.shots{position:relative;z-index:2;pointer-events:none}
+.shot{position:relative;height:100svh}
+.card,.pop{position:absolute;left:50%;width:var(--c);margin-left:calc(var(--c)/-2)}
+.card{top:var(--t);max-height:calc(100svh - var(--t) - var(--b) - 8px);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;box-shadow:var(--soft);background:var(--grain),linear-gradient(#f8fbfd,#e9f0f6)}
+.photo{position:relative;flex:0 1 calc(var(--c)*1.25);min-height:0;overflow:hidden}
+.photo img{position:absolute;left:0;width:100%;height:auto;top:calc(var(--c)*var(--cut)*-1)}
+.pop{top:calc(var(--t) - var(--c)*var(--cut));height:calc(var(--c)*var(--cut) + 1px);overflow:hidden}.pop img{width:100%;height:auto}
+.cap{flex:none;padding:10px 18px 12px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 10px;line-height:1.5}
+.say{font-family:Head;font-size:clamp(15px,calc(var(--u)*4.4),17px)}.date{font-size:clamp(12px,calc(var(--u)*3.4),13px);color:var(--sub);white-space:nowrap}
+.ig .shots{height:100svh}.ig .shot{position:absolute;inset:0;visibility:hidden}.ig .shot.on{visibility:visible}
+@media (prefers-reduced-motion:no-preference){.ig .shot.on{animation:rise .5s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{transform:translateY(7svh);opacity:0}}}
+.tap{position:absolute;z-index:4;inset:0;display:flex}
+.tap button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.back{width:30%}.next{flex:1}
+.seg{position:absolute;left:5%;right:5%;top:9px;display:flex;gap:4px}
+.seg i{flex:1;height:3px;border-radius:3px;background:rgba(72,91,110,.26)}.seg i.on{background:#fff}
+
+/* 入口：アプリの下のタブと同じ、すりガラス */
+.get{position:fixed;z-index:9;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;min-height:54px;padding:0 34px;border-radius:27px;white-space:nowrap;text-decoration:none;font-weight:700;color:#2c3e50;
+  background:var(--grain),linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.68));-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 1px 0 #fff,var(--soft);transition:opacity .2s}
+.get.off{opacity:0;visibility:hidden}
+
+/* ここから下は2つとも同じ */
+.end,.app,.safe,.last,footer{max-width:1000px;margin:0 auto;padding:0 24px;text-align:center}
+.end{padding-top:20svh;padding-bottom:14svh}.end p{margin-top:1em}
+.end h1,.app figcaption,.last a{font-family:Head;font-weight:400}
+.end h1{font-size:clamp(32px,calc(var(--u)*10.4),84px);line-height:1.35;letter-spacing:0}
+.app{display:grid;gap:14svh 24px}
+.app img{width:min(calc(var(--u)*74),330px);height:auto;margin:0 auto;border-radius:11.6%/5.35%;box-shadow:0 0 0 7px rgba(255,255,255,.55),var(--soft)}
+.app figcaption{margin-bottom:1em;font-size:clamp(24px,calc(var(--u)*6.8),38px);line-height:1.35}
+.safe{width:min(calc(100% - 32px),560px);margin:16svh auto 14svh;padding:8px 24px;border-radius:26px;font-size:clamp(17px,calc(var(--u)*4.5),21px);line-height:1.55;font-weight:700;
+  background:var(--grain),linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.58));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #fff,var(--soft)}
+.safe li{list-style:none;padding:.85em 0}.safe li+li{border-top:1px solid rgba(31,36,41,.12)}
+.last{padding-bottom:12svh}.last a{display:inline-block;padding:10px 0;font-size:clamp(28px,calc(var(--u)*8.4),58px);line-height:1.2;letter-spacing:0;text-underline-offset:.22em;text-decoration-thickness:.05em}.last p{font-size:14px}
+footer{padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 24px;font-size:13.5px}footer a{display:inline-flex;align-items:center;min-height:44px}
+span.k{display:inline-block}
+@container (min-width:760px){.app{grid-template-columns:1fr 1fr}}
