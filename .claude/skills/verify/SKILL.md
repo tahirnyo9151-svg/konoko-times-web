@@ -71,9 +71,14 @@ const ok = (name, v) => { console.log(v ? 'OK' : 'NG', name); if (!v) ng++; };
   await page.locator('#done', { hasText: 'コピーしました' }).waitFor({ timeout: 3000 }).then(() => ok('コピーの知らせ', true), () => ok('コピーの知らせ', false));
   ok('コピーの中身', (await page.evaluate(() => navigator.clipboard.readText())).endsWith('#' + good));
   // X とインスタの入口：同じ部分がそろっているか、写真と年齢が合って動くか
-  const same = async p => (await (await fetch(base + p)).text()).match(/<!-- 同じ部分ここから[\s\S]*同じ部分ここまで -->/)?.[0];
+  const same = async p => (await (await fetch(base + p)).text()).match(/<!-- 同じ部分ここから[\s\S]*同じ部分ここまで -->/)?.[0].replace(/ct=lp-(x|ig)&/, 'ct=&');
   const sx = await same('/x/');
   ok('/x/ と /ig/ の同じ部分', !!sx && sx === await same('/ig/'));
+  for (const ct of ['x', 'ig']) {
+    await page.goto(base + `/${ct}/`);
+    const links = await page.$$eval('a[href*="apps.apple.com"]', a => a.map(e => e.href));
+    ok(`/${ct}/ App Store のリンク`, links.length === 2 && links.every(h => h === `https://apps.apple.com/app/apple-store/id6839199163?pt=129648461&ct=lp-${ct}&mt=8`));
+  }
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto(base + '/ig/'); await page.waitForTimeout(800);
   ok('/ig/ 案内の一言がカードに隠れない', await page.evaluate(() => document.querySelector('.hint').getBoundingClientRect().top >= document.querySelector('.shot.on .card').getBoundingClientRect().bottom - 1));
