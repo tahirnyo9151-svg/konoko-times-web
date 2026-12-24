@@ -76,6 +76,7 @@ const ok = (name, v) => { console.log(v ? 'OK' : 'NG', name); if (!v) ng++; };
   ok('/x/ と /ig/ の同じ部分', !!sx && sx === await same('/ig/'));
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto(base + '/ig/');
+  ok('/ig/ 案内の一言がカードに隠れない', await page.evaluate(() => document.querySelector('.hint').getBoundingClientRect().top >= document.querySelector('.shot.on .card').getBoundingClientRect().bottom - 1));
   await page.click('.next'); await page.waitForTimeout(800);
   ok('/ig/ タップで前の日', await page.textContent('.shot.on .date') === '2026年5月5日' && (await page.textContent('.who')).startsWith('虎徹、2歳5か月。人間なら約26歳'));
   await page.click('.back'); await page.waitForTimeout(800);
